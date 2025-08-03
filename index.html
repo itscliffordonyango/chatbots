@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatGenie - AI Chatbots for Small Businesses</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#10B981',
+                        dark: '#1F2937',
+                        light: '#F9FAFB'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #4F46E5 0%, #10B981 100%);
+        }
+        .chatbot-demo {
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+        .chatbot-demo:hover {
+            transform: translateY(-5px);
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .pricing-card:hover {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-dark">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-robot text-primary text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-primary">ChatGenie</span>
+                    </div>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+                    <a href="#features" class="text-gray-700 hover:text-primary px-3 py-2 text-sm font-medium">Features</a>
+                    <a href="#how-it-works" class="text-gray-700 hover:text-primary px-3 py-2 text-sm font-medium">How It Works</a>
+                    <a href="#pricing" class="text-gray-700 hover:text-primary px-3 py-2 text-sm font-medium">Pricing</a>
+                    <a href="#testimonials" class="text-gray-700 hover:text-primary px-3 py-2 text-sm font-medium">Testimonials</a>
+                    <a href="#contact" class="text-gray-700 hover:text-primary px-3 py-2 text-sm font-medium">Contact</a>
+                </div>
+                <div class="flex items-center">
+                    <a href="#pricing" class="ml-6 inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Get Started
+                    </a>
+                </div>
+                <div class="-mr-2 flex items-center md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary" aria-controls="mobile-menu" aria-expanded="false" id="mobile-menu-button">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="hidden md:hidden" id="mobile-menu">
+            <div class="pt-2 pb-3 space-y-1">
+                <a href="#features" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">Features</a>
+                <a href="#how-it-works" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">How It Works</a>
+                <a href="#pricing" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">Pricing</a>
+                <a href="#testimonials" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">Testimonials</a>
+                <a href="#contact" class="block px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32">
+            <div class="md:flex md:items-center md:justify-between">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">AI Chatbots Built for <span class="underline decoration-secondary">Small Businesses</span></h1>
+                    <p class="text-xl mb-8">Boost your sales, engage customers 24/7, and reduce support costs with our custom AI chatbots designed specifically for small businesses.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#pricing" class="bg-white text-primary px-6 py-3 rounded-lg font-bold text-center hover:bg-gray-100 transition duration-300">Get Your Chatbot</a>
+                        <a href="#how-it-works" class="border-2 border-white px-6 py-3 rounded-lg font-bold text-center hover:bg-white hover:text-primary transition duration-300">See How It Works</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="chatbot-demo bg-white p-4 w-full max-w-md">
+                        <div class="bg-gray-100 rounded-lg p-4 h-96 overflow-y-auto">
+                            <div class="flex mb-4">
+                                <div class="bg-primary text-white p-3 rounded-lg rounded-bl-none max-w-xs">
+                                    <p>Hi there! I'm your AI sales assistant. How can I help you today?</p>
+                                </div>
+                            </div>
+                            <div class="flex mb-4 justify-end">
+                                <div class="bg-gray-200 p-3 rounded-lg rounded-br-none max-w-xs">
+                                    <p>What are your business hours?</p>
+                                </div>
+                            </div>
+                            <div class="flex mb-4">
+                                <div class="bg-primary text-white p-3 rounded-lg rounded-bl-none max-w-xs">
+                                    <p>We're open Monday to Friday from 9am to 5pm. Would you like me to schedule an appointment for you?</p>
+                                </div>
+                            </div>
+                            <div class="flex mb-4 justify-end">
+                                <div class="bg-gray-200 p-3 rounded-lg rounded-br-none max-w-xs">
+                                    <p>What's your best selling product?</p>
+                                </div>
+                            </div>
+                            <div class="flex mb-4">
+                                <div class="bg-primary text-white p-3 rounded-lg rounded-bl-none max-w-xs">
+                                    <p>Our customers love the Premium Widget! It has a 4.9-star rating and comes with a 30-day guarantee.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex">
+                            <input type="text" placeholder="Type your message..." class="flex-1 border rounded-l-lg p-3 focus:outline-none focus:ring-2 focus:ring-primary">
+                            <button class="bg-primary text-white px-4 rounded-r-lg"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="bg-gray-50 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-gray-500 mb-8">Trusted by small businesses across industries</p>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+                <div class="flex justify-center items-center">
+                    <i class="fas fa-store text-4xl text-gray-400"></i>
+                    <span class="ml-2 font-bold">Retail</span>
+                </div>
+                <div class="flex justify-center items-center">
+                    <i class="fas fa-utensils text-4xl text-gray-400"></i>
+                    <span class="ml-2 font-bold">Restaurants</span>
+                </div>
+                <div class="flex justify-center items-center">
+                    <i class="fas fa-cut text-4xl text-gray-400"></i>
+                    <span class="ml-2 font-bold">Salons</span>
+                </div>
+                <div class="flex justify-center items-center">
+                    <i class="fas fa-dumbbell text-4xl text-gray-400"></i>
+                    <span class="ml-2 font-bold">Fitness</span>
+                </div>
+                <div class="flex justify-center items-center">
+                    <i class="fas fa-car text-4xl text-gray-400"></i>
+                    <span class="ml-2 font-bold">Auto Shops</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Powerful Features for Your Business</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Our AI chatbots come packed with everything you need to engage customers and boost sales</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition duration-300">
+                    <div class="bg-primary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-comments text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">24/7 Customer Support</h3>
+                    <p class="text-gray-600">Never miss a customer inquiry again. Your chatbot is always available to answer questions, even when you're closed.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition duration-300">
+                    <div class="bg-secondary bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-secondary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Sales Conversion</h3>
+                    <p class="text-gray-600">Our chatbots guide customers through the sales funnel, recommending products and services based on their needs.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition duration-300">
+                    <div class="bg-purple-500 bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-cogs text-purple-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Easy Customization</h3>
+                    <p class="text-gray-600">Fully customize your chatbot's personality, responses, and knowledge base to match your brand perfectly.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition duration-300">
+                    <div class="bg-yellow-500 bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-calendar-check text-yellow-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Appointment Booking</h3>
+                    <p class="text-gray-600">Let customers book appointments directly through the chatbot, syncing with your existing calendar system.</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition duration-300">
+                    <div class="bg-red-500 bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-database text-red-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Knowledge Base</h3>
+                    <p class="text-gray-600">Train your chatbot with your FAQs, product details, and business information for accurate responses.</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-lg border border-gray-100 transition duration-300">
+                    <div class="bg-blue-500 bg-opacity-10 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-bar text-blue-500 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Analytics Dashboard</h3>
+                    <p class="text-gray-600">Track conversations, customer questions, and conversion rates to continuously improve your chatbot's performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Simple Setup, Powerful Results</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Get your custom AI chatbot up and running in just a few days</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="flex flex-col items-center text-center">
+                    <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4">1</div>
+                    <h3 class="text-lg font-bold mb-2">Consultation</h3>
+                    <p class="text-gray-600">We'll discuss your business needs and goals to design the perfect chatbot solution.</p>
+                </div>
+                
+                <div class="flex flex-col items-center text-center">
+                    <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4">2</div>
+                    <h3 class="text-lg font-bold mb-2">Customization</h3>
+                    <p class="text-gray-600">We'll train the AI with your business information, products, and FAQs.</p>
+                </div>
+                
+                <div class="flex flex-col items-center text-center">
+                    <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4">3</div>
+                    <h3 class="text-lg font-bold mb-2">Integration</h3>
+                    <p class="text-gray-600">We'll add the chatbot to your website with your branding and design.</p>
+                </div>
+                
+                <div class="flex flex-col items-center text-center">
+                    <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4">4</div>
+                    <h3 class="text-lg font-bold mb-2">Launch</h3>
+                    <p class="text-gray-600">Your chatbot goes live and starts engaging customers immediately!</p>
+                </div>
+            </div>
+            
+            <div class="mt-16 bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-8 md:p-12">
+                        <h3 class="text-2xl font-bold mb-4">See It In Action</h3>
+                        <p class="text-gray-600 mb-6">Watch how our AI chatbot helped a local boutique increase online sales by 35% while reducing customer service calls by 50%.</p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>Answers common customer questions instantly</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>Recommends products based on customer needs</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-secondary mt-1 mr-2"></i>
+                                <span>Collects lead information for follow-up</span>
+                            </li>
+                        </ul>
+                        <a href="#pricing" class="inline-block bg-primary text-white px-6 py-3 rounded-lg font-bold hover:bg-indigo-700 transition duration-300">Get Started Today</a>
+                    </div>
+                    <div class="md:w-1/2 bg-gray-100 flex items-center justify-center p-8">
+                        <div class="relative w-full max-w-md">
+                            <div class="absolute inset-0 bg-primary bg-opacity-20 rounded-xl transform rotate-1"></div>
+                            <div class="relative bg-white rounded-lg overflow-hidden shadow-lg">
+                                <div class="bg-gray-800 text-white p-3 flex items-center">
+                                    <div class="flex space-x-2">
+                                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                    </div>
+                                    <div class="ml-2 text-sm">ChatGenie Demo</div>
+                                </div>
+                                <div class="p-4 h-64 overflow-y-auto">
+                                    <div class="flex mb-3">
+                                        <div class="bg-gray-100 p-3 rounded-lg rounded-bl-none max-w-xs">
+                                            <p>Hi! I'm looking for a gift for my wife's birthday. Any recommendations?</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex mb-3 justify-end">
+                                        <div class="bg-primary text-white p-3 rounded-lg rounded-br-none max-w-xs">
+                                            <p>Happy birthday to your wife! Based on our bestsellers, I'd recommend our Luxury Spa Gift Set or the Personalized Jewelry Collection. Would you like details on either?</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex mb-3">
+                                        <div class="bg-gray-100 p-3 rounded-lg rounded-bl-none max-w-xs">
+                                            <p>The spa set sounds perfect! Can I get it delivered by Friday?</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex mb-3 justify-end">
+                                        <div class="bg-primary text-white p-3 rounded-lg rounded-br-none max-w-xs">
+                                            <p>Yes! If you order in the next 2 hours, we can guarantee Friday delivery. Would you like to proceed with this item?</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="p-3 border-t">
+                                    <div class="flex">
+                                        <input type="text" placeholder="Type your message..." class="flex-1 border rounded-l-lg p-2 focus:outline-none focus:ring-1 focus:ring-primary">
+                                        <button class="bg-primary text-white px-4 rounded-r-lg"><i class="fas fa-paper-plane"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Choose the perfect plan for your business needs</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Basic Plan -->
+                <div class="pricing-card bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden transition duration-300">
+                    <div class="px-6 py-8">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-robot text-primary text-2xl mr-2"></i>
+                            <h3 class="text-xl font-bold">Starter</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Perfect for small businesses just getting started with AI chatbots</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold">$49</span>
+                            <span class="text-gray-500">/month</span>
+                        </div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>Basic Q&A functionality</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>Up to 500 conversations/month</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>Standard business hours support</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>Basic analytics dashboard</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="block text-center bg-gray-100 text-primary px-6 py-3 rounded-lg font-bold hover:bg-gray-200 transition duration-300">Get Started</a>
+                    </div>
+                </div>
+                
+                <!-- Popular Plan -->
+                <div class="pricing-card bg-white border-2 border-primary rounded-xl shadow-lg overflow-hidden relative transition duration-300">
+                    <div class="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 rounded-bl-lg">MOST POPULAR</div>
+                    <div class="px-6 py-8">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-star text-primary text-2xl mr-2"></i>
+                            <h3 class="text-xl font-bold">Professional</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Ideal for growing businesses that want advanced features</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold">$99</span>
+                            <span class="text-gray-500">/month</span>
+                        </div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>Advanced Q&A with product recommendations</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>Up to 2,000 conversations/month</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>24/7 support</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>Advanced analytics with conversion tracking</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>Appointment scheduling</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="block text-center bg-primary text-white px-6 py-3 rounded-lg font-bold hover:bg-indigo-700 transition duration-300">Get Started</a>
+                    </div>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="pricing-card bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden transition duration-300">
+                    <div class="px-6 py-8">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-crown text-primary text-2xl mr-2"></i>
+                            <h3 class="text-xl font-bold">Enterprise</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">For businesses needing custom solutions and high volume</p>
+                        <div class="mb-6">
+                            <span class="text-4xl font-bold">$199</span>
+                            <span class="text-gray-500">/month</span>
+                        </div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>All Professional features plus:</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>Unlimited conversations</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>Custom integrations (CRM, payment systems)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>Priority support</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-secondary mt-1 mr-2"></i>
+                                <span>Dedicated account manager</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="block text-center bg-gray-100 text-primary px-6 py-3 rounded-lg font-bold hover:bg-gray-200 transition duration-300">Get Started</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 bg-gray-50 rounded-xl p-8 max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold mb-6 text-center">Custom Solutions Available</h3>
+                <p class="text-center text-gray-600 mb-8">Need something different? We offer custom chatbot solutions tailored to your specific business requirements.</p>
+                <div class="flex justify-center">
+                    <a href="#contact" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-secondary hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+                        <i class="fas fa-headset mr-2"></i> Contact Our Sales Team
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">What Our Customers Say</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Don't just take our word for it - hear from businesses like yours</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 overflow-hidden">
+                            <i class="fas fa-user text-3xl text-gray-500 w-full h-full flex items-center justify-center"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold">Sarah Johnson</h4>
+                            <p class="text-gray-600 text-sm">Boutique Owner</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-2">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600">"Our chatbot has increased online sales by 28% while reducing the number of repetitive questions we get by email. It's like having another employee working 24/7!"</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 overflow-hidden">
+                            <i class="fas fa-user text-3xl text-gray-500 w-full h-full flex items-center justify-center"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold">Mike Rodriguez</h4>
+                            <p class="text-gray-600 text-sm">Auto Repair Shop</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-2">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600">"The appointment booking feature alone has saved us hours each week. Customers love being able to check availability and book directly through the chatbot."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 overflow-hidden">
+                            <i class="fas fa-user text-3xl text-gray-500 w-full h-full flex items-center justify-center"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold">Lisa Chen</h4>
+                            <p class="text-gray-600 text-sm">Dental Practice</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-2">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-600">"We've reduced no-shows by 40% thanks to the chatbot's automated appointment reminders. The customization options let us make it sound just like our receptionist!"</p>
+                </div>
+            </div>
+            
+            <div class="mt-12 flex justify-center">
+                <div class="inline-flex rounded-md shadow">
+                    <a href="#contact" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-indigo-700">
+                        <i class="fas fa-comment-dots mr-2"></i> Get Your Custom Chatbot
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-600">Everything you need to know about our AI chatbots</p>
+            </div>
+            
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <h3 class="text-lg font-medium">How long does it take to set up my chatbot?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-600">Most chatbots are up and running within 3-5 business days after we receive all your business information. The exact timeline depends on the complexity of your requirements and how quickly we can gather the necessary details about your products/services.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <h3 class="text-lg font-medium">Do I need technical skills to use the chatbot?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-600">Not at all! We handle all the technical setup and integration with your website. You'll receive a simple dashboard where you can update responses, add new FAQs, and view analytics without any coding knowledge. We also offer training sessions to get you comfortable with the system.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <h3 class="text-lg font-medium">Can the chatbot understand multiple languages?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-600">Yes! Our Professional and Enterprise plans include multilingual support. The chatbot can detect the customer's language and respond appropriately. We currently support English, Spanish, French, German, and Mandarin, with more languages being added regularly.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <h3 class="text-lg font-medium">What happens if the chatbot can't answer a question?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-600">When the chatbot encounters an unfamiliar question, it can be configured to either: 1) Escalate to a human team member via email or text notification, 2) Provide your contact information for the customer to reach out directly, or 3) Collect the customer's contact information so you can follow up. We'll work with you to determine the best approach for your business.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 5 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="faq-toggle w-full flex justify-between items-center p-6 text-left focus:outline-none">
+                        <h3 class="text-lg font-medium">Can I try before I buy?</h3>
+                        <i class="fas fa-chevron-down text-primary transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-600">Absolutely! We offer a 14-day free trial of our Professional plan so you can see the value before committing. During the trial period, we'll set up a basic version of your chatbot that you can test on your website. There's no obligation to continue after the trial ends.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <p class="text-gray-600 mb-4">Still have questions?</p>
+                <a href="#contact" class="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-primary hover:bg-indigo-700">
+                    <i class="fas fa-envelope mr-2"></i> Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-8">
+                <div class="mb-12 lg:mb-0">
+                    <h2 class="text-3xl font-bold mb-6">Ready to Boost Your Business with AI?</h2>
+                    <p class="text-xl text-gray-600 mb-8">Get in touch with our team to discuss how a custom AI chatbot can help your small business grow.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-primary bg-opacity-10 p-3 rounded-lg">
+                                <i class="fas fa-envelope text-primary text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium">Email us</h3>
+                                <p class="text-gray-600">hello@chatgenie.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-primary bg-opacity-10 p-3 rounded-lg">
+                                <i class="fas fa-phone-alt text-primary text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium">Call us</h3>
+                                <p class="text-gray-600">(555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-primary bg-opacity-10 p-3 rounded-lg">
+                                <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium">Visit us</h3>
+                                <p class="text-gray-600">123 AI Avenue, Tech City, TC 12345</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="text-lg font-medium mb-4">Follow us</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-white p-3 rounded-full shadow-md hover:bg-gray-100">
+                                <i class="fab fa-facebook-f text-primary"></i>
+                            </a>
+                            <a href="#" class="bg-white p-3 rounded-full shadow-md hover:bg-gray-100">
+                                <i class="fab fa-twitter text-primary"></i>
+                            </a>
+                            <a href="#" class="bg-white p-3 rounded-full shadow-md hover:bg-gray-100">
+                                <i class="fab fa-linkedin-in text-primary"></i>
+                            </a>
+                            <a href="#" class="bg-white p-3 rounded-full shadow-md hover:bg-gray-100">
+                                <i class="fab fa-instagram text-primary"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6">Send us a message</h3>
+                    <form>
+                        <div class="mb-6">
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="business" class="block text-sm font-medium text-gray-700 mb-1">Business Type</label>
+                            <select id="business" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                                <option value="">Select your business type</option>
+                                <option value="retail">Retail</option>
+                                <option value="restaurant">Restaurant</option>
+                                <option value="service">Service Provider</option>
+                                <option value="health">Health & Wellness</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Your Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary text-white px-6 py-3 rounded-lg font-bold hover:bg-indigo-700 transition duration-300">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-robot text-primary text-2xl mr-2"></i>
+                        <span class="text-xl font-bold">ChatGenie</span>
+                    </div>
+                    <p class="text-gray-400">AI chatbots designed specifically for small businesses to boost sales and improve customer service.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#features" class="text-gray-400 hover:text-white">Features</a></li>
+                        <li><a href="#how-it-works" class="text-gray-400 hover:text-white">How It Works</a></li>
+                        <li><a href="#pricing" class="text-gray-400 hover:text-white">Pricing</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-white">Testimonials</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Case Studies</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">API Documentation</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2023 ChatGenie. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // FAQ toggle functionality
+        document.querySelectorAll('.faq-toggle').forEach(button => {
+            button.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                // Toggle content
+                content.classList.toggle('hidden');
+                
+                // Rotate icon
+                if (content.classList.contains('hidden')) {
+                    icon.classList.remove('transform', 'rotate-180');
+                } else {
+                    icon.classList.add('transform', 'rotate-180');
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
